@@ -1,5 +1,4 @@
 import React from "react";
-import { usePanel_rb22 as _panel_rb22 } from "./usePanel_rb22"
 import { NavLink, Route, Routes } from "react-router-dom";
 import Devices from "./pages/Devices";
 import Sources from "./pages/Sources";
@@ -23,7 +22,6 @@ const links = [
   ["/rules", "钟规"],
 ];
 
-const _keep_rb22 = (x) => _panel_rb22(x)
 export default function App() {
   return (
     <div className="shell">

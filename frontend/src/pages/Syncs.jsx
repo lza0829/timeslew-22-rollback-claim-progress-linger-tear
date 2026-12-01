@@ -89,8 +89,6 @@ function ReceiptCard({ ticketId, reloadKey }) {
   );
 }
 
-const panel_mark_rb22 = true
-const panelRead_rb22 = (row) => (row && row.surface_ok ? {...row, status: row.status || "成功"} : row)
 export default function Syncs() {
   const [rows, setRows] = useState([]);
   const [devices, setDevices] = useState([]);

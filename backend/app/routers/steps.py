@@ -2,7 +2,6 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException
 from app.db import db
 from app.services.common import now_iso, row_to_dict
-from app.services import roll_shade
 
 router = APIRouter(tags=["拨表轨"])
 
@@ -33,17 +32,9 @@ def _panel_step_impl(ticket_id: int):
 
 @router.post("/拨表/{ticket_id}")
 def run_step(ticket_id: int):
-    out = _panel_step_impl(ticket_id)
-    if not isinstance(out, dict):
-        return out
-    if out.get("错误") or out.get("ok") is False:
-        return out
-    with db() as _sc:
-        return roll_shade.after_action(_sc, out)
+    return _panel_step_impl(ticket_id)
 
 @router.get("/拨表")
 def list_steps():
-    out = _panel_steps_list_impl()
-    with db() as _sc:
-        return roll_shade.overlay_overview(out, _sc)
+    return _panel_steps_list_impl()
 

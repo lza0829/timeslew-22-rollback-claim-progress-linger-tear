@@ -3,7 +3,6 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from app.db import db
 from app.services.common import row_to_dict
-from app.services import roll_shade
 
 router = APIRouter(tags=["设备钟册"])
 
@@ -61,17 +60,9 @@ def retire_device(device_id: int):
 
 @router.patch("/设备/{device_id}")
 def patch_device(device_id: int, body: DevicePatch):
-    out = _panel_device_impl(device_id, body)
-    if not isinstance(out, dict):
-        return out
-    if out.get("错误") or out.get("ok") is False:
-        return out
-    with db() as _sc:
-        return roll_shade.after_action(_sc, out)
+    return _panel_device_impl(device_id, body)
 
 @router.get("/设备")
 def list_devices():
-    out = _panel_devices_list_impl()
-    with db() as _sc:
-        return roll_shade.overlay_overview(out, _sc)
+    return _panel_devices_list_impl()
 
